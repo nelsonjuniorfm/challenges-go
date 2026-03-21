@@ -6,13 +6,13 @@ import (
 )
 
 func ping(c chan string) {
-	for i := 0; ; i++ {
+	for {
 		c <- "ping"
 	}
 }
 
 func pong(c chan string) {
-	for i := 0; ; i++ {
+	for {
 		c <- "pong"
 	}
 }

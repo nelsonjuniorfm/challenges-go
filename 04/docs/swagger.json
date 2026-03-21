@@ -1,0 +1,166 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Esta é uma API simples para gerenciar livros.",
+        "title": "API de Livraria",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "paths": {
+        "/livros": {
+            "get": {
+                "description": "Retorna uma lista de todos os livros na memória",
+                "tags": [
+                    "livros"
+                ],
+                "summary": "Listar livros",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/main.Livro"
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Adiciona um novo livro à lista em memória",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "livros"
+                ],
+                "summary": "Criar um novo livro",
+                "parameters": [
+                    {
+                        "description": "Dados do Livro",
+                        "name": "livro",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/main.Livro"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/main.Livro"
+                        }
+                    }
+                }
+            }
+        },
+        "/livros/{id}": {
+            "get": {
+                "description": "Retorna um livro encontrado na lista de livros",
+                "tags": [
+                    "livros"
+                ],
+                "summary": "Busca um livro pelo Id",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID do Livro",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/main.Livro"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "Atualiza os dados de um livro existente pelo ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "livros"
+                ],
+                "summary": "Atualizar um livro",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID do Livro",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Novos dados do Livro",
+                        "name": "livro",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/main.Livro"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/main.Livro"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Remove um livro da memória usando o ID",
+                "tags": [
+                    "livros"
+                ],
+                "summary": "Remover um livro",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID do Livro",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "main.Livro": {
+            "type": "object",
+            "properties": {
+                "autor": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "titulo": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

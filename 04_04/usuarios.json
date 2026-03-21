@@ -1,0 +1,44 @@
+{
+    "usuarios": [
+        {
+            "nome": "João Silva",
+            "telefone": "11987654321",
+            "redeSocial": {
+                "facebook": "joao.silva",
+                "instagram": "@joaosilva"
+            }
+        },
+        {
+            "nome": "Maria Santos",
+            "telefone": "21987654321",
+            "redeSocial": {
+                "facebook": "maria.santos",
+                "instagram": "@mariasantos"
+            }
+        },
+        {
+            "nome": "Pedro Oliveira",
+            "telefone": "31987654321",
+            "redeSocial": {
+                "facebook": "pedro.oliveira",
+                "instagram": "@pedrooliveira"
+            }
+        },
+        {
+            "nome": "Ana Costa",
+            "telefone": "41987654321",
+            "redeSocial": {
+                "facebook": "ana.costa",
+                "instagram": "@anacosta"
+            }
+        },
+        {
+            "nome": "Carlos Ferreira",
+            "telefone": "51987654321",
+            "redeSocial": {
+                "facebook": "carlos.ferreira",
+                "instagram": "@carlosferreira"
+            }
+        }
+    ]
+}

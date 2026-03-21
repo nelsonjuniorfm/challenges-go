@@ -1,0 +1,109 @@
+definitions:
+  main.Livro:
+    properties:
+      autor:
+        type: string
+      id:
+        type: integer
+      titulo:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Esta é uma API simples para gerenciar livros.
+  title: API de Livraria
+  version: "1.0"
+paths:
+  /livros:
+    get:
+      description: Retorna uma lista de todos os livros na memória
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/main.Livro'
+            type: array
+      summary: Listar livros
+      tags:
+      - livros
+    post:
+      consumes:
+      - application/json
+      description: Adiciona um novo livro à lista em memória
+      parameters:
+      - description: Dados do Livro
+        in: body
+        name: livro
+        required: true
+        schema:
+          $ref: '#/definitions/main.Livro'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/main.Livro'
+      summary: Criar um novo livro
+      tags:
+      - livros
+  /livros/{id}:
+    delete:
+      description: Remove um livro da memória usando o ID
+      parameters:
+      - description: ID do Livro
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+      summary: Remover um livro
+      tags:
+      - livros
+    get:
+      description: Retorna um livro encontrado na lista de livros
+      parameters:
+      - description: ID do Livro
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.Livro'
+      summary: Busca um livro pelo Id
+      tags:
+      - livros
+    put:
+      consumes:
+      - application/json
+      description: Atualiza os dados de um livro existente pelo ID
+      parameters:
+      - description: ID do Livro
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Novos dados do Livro
+        in: body
+        name: livro
+        required: true
+        schema:
+          $ref: '#/definitions/main.Livro'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/main.Livro'
+      summary: Atualizar um livro
+      tags:
+      - livros
+swagger: "2.0"
